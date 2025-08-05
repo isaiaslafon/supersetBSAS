@@ -375,42 +375,26 @@ PUBLIC_ROLE_LIKE: str | None = None
 # Babel config for translations
 # ---------------------------------------------------
 # Setup default language
-BABEL_DEFAULT_LOCALE = "en"
+BABEL_DEFAULT_LOCALE = "es"
 # Your application default translation path
 BABEL_DEFAULT_FOLDER = "superset/translations"
 # The allowed translation for your app
 LANGUAGES = {
-    "en": {"flag": "us", "name": "English"},
     "es": {"flag": "es", "name": "Spanish"},
-    "it": {"flag": "it", "name": "Italian"},
-    "fr": {"flag": "fr", "name": "French"},
-    "zh": {"flag": "cn", "name": "Chinese"},
-    "zh_TW": {"flag": "tw", "name": "Traditional Chinese"},
-    "ja": {"flag": "jp", "name": "Japanese"},
-    "de": {"flag": "de", "name": "German"},
-    "pl": {"flag": "pl", "name": "Polish"},
-    "pt": {"flag": "pt", "name": "Portuguese"},
-    "pt_BR": {"flag": "br", "name": "Brazilian Portuguese"},
-    "ru": {"flag": "ru", "name": "Russian"},
-    "ko": {"flag": "kr", "name": "Korean"},
-    "sk": {"flag": "sk", "name": "Slovak"},
-    "sl": {"flag": "si", "name": "Slovenian"},
-    "nl": {"flag": "nl", "name": "Dutch"},
-    "uk": {"flag": "uk", "name": "Ukranian"},
-}
+    "en": {"flag": "us", "name": "English"},
+ }
 # Turning off i18n by default as translation in most languages are
 # incomplete and not well maintained.
 LANGUAGES = {}
 
-
 # Override the default d3 locale format
 # Default values are equivalent to
-# D3_FORMAT = {
-#     "decimal": ".",           # - decimal place string (e.g., ".").
-#     "thousands": ",",         # - group separator string (e.g., ",").
-#     "grouping": [3],          # - array of group sizes (e.g., [3]), cycled as needed.
-#     "currency": ["$", ""]     # - currency prefix/suffix strings (e.g., ["$", ""])
-# }
+ D3_FORMAT = {
+     "decimal": ",",           # - decimal place string (e.g., ".").
+     "thousands": ".",         # - group separator string (e.g., ",").
+     "grouping": [3],          # - array of group sizes (e.g., [3]), cycled as needed.
+     "currency": ["$", ""]     # - currency prefix/suffix strings (e.g., ["$", ""])
+ }
 # https://github.com/d3/d3-format/blob/main/README.md#formatLocale
 class D3Format(TypedDict, total=False):
     decimal: str
@@ -422,23 +406,6 @@ class D3Format(TypedDict, total=False):
 D3_FORMAT: D3Format = {}
 
 
-# Override the default d3 locale for time format
-# Default values are equivalent to
-# D3_TIME_FORMAT = {
-#     "dateTime": "%x, %X",
-#     "date": "%-m/%-d/%Y",
-#     "time": "%-I:%M:%S %p",
-#     "periods": ["AM", "PM"],
-#     "days": ["Sunday", "Monday", "Tuesday", "Wednesday",
-#              "Thursday", "Friday", "Saturday"],
-#     "shortDays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-#     "months": ["January", "February", "March", "April",
-#                "May", "June", "July", "August",
-#                "September", "October", "November", "December"],
-#     "shortMonths": ["Jan", "Feb", "Mar", "Apr",
-#                     "May", "Jun", "Jul", "Aug",
-#                     "Sep", "Oct", "Nov", "Dec"]
-# }
 # https://github.com/d3/d3-time-format/tree/main#locales
 class D3TimeFormat(TypedDict, total=False):
     date: str
@@ -450,10 +417,26 @@ class D3TimeFormat(TypedDict, total=False):
     months: list[str]
     shortMonths: list[str]
 
+# Override the default d3 locale for time format
+# Default values are equivalent to
 
-D3_TIME_FORMAT: D3TimeFormat = {}
+D3_TIME_FORMAT: D3TimeFormat = {
+     "dateTime": "%x, %X",
+     "date": "%-m/%-d/%Y",
+     "time": "%-I:%M:%S %p",
+     "periods": ["AM", "PM"],
+     "days": ["Domingo", "Lunes", "Martes", "Miércoles",
+              "Jueves", "Viernes", "Sábado"],
+     "shortDays": ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"],
+     "months": ["Enero", "Febrero", "Marzo", "Abril",
+                "Mayo", "Junio", "Julio", "Agosto",
+                "Septiembre", "Octubre", "Noviembre", "Diciembre"],
+     "shortMonths": ["Ene", "Feb", "Mar", "Abr",
+                     "May", "Jun", "Jul", "Ago",
+                     "Sep", "Oct", "Nov", "Dic"]
+ }
 
-CURRENCIES = ["USD", "EUR", "GBP", "INR", "MXN", "JPY", "CNY"]
+CURRENCIES = ["USD", "EUR", "GBP", "INR", "MXN", "JPY", "CNY", "ARS"]
 
 # ---------------------------------------------------
 # Feature flags
